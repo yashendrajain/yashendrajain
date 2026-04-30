@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashendra Design Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#04040a;
+  --glass:rgba(255,255,255,0.055);
+  --glass-s:rgba(255,255,255,0.10);
+  --gb:rgba(255,255,255,0.10);
+  --accent:#c8ff00;
+  --accent3:#7c3aed;
+  --text:#efefef;
+  --muted:#62626f;
+  --wa:#25d366;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;width:13px;height:13px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;left:0;top:0;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s;will-change:left,top}
+#cur-r{position:fixed;width:44px;height:44px;border:1.5px solid rgba(200,255,0,.42);border-radius:50%;pointer-events:none;z-index:9998;left:0;top:0;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;will-change:left,top}
+body.ch #cur{width:5px;height:5px}
+body.ch #cur-r{width:66px;height:66px;border-color:rgba(200,255,0,.85)}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");opacity:.32}
+
+/* SCROLL PROGRESS */
+#sp{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:9997;transform-origin:left;transform:scaleX(0)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:17px 50px;background:rgba(4,4,10,.68);backdrop-filter:blur(26px) saturate(1.6);border-bottom:1px solid var(--gb)}
+.nlogo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:#fff;letter-spacing:-.3px}
+.nlogo span{color:var(--accent)}
+.nlinks{display:flex;gap:30px;list-style:none}
+.nlinks a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.09em;text-transform:uppercase;transition:color .3s}
+.nlinks a:hover,.nlinks a.active{color:var(--accent)}
+.nact{display:flex;gap:10px;align-items:center}
+.bwa{display:inline-flex;align-items:center;gap:7px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.28);color:var(--wa);padding:8px 18px;border-radius:100px;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;transition:all .3s}
+.bwa:hover{background:rgba(37,211,102,.22);transform:translateY(-2px)}
+.bwa svg{width:13px;height:13px;fill:currentColor}
+.ncta{background:var(--accent);color:#000;padding:8px 22px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;font-family:'Syne',sans-serif;transition:all .3s}
+.ncta:hover{transform:scale(1.04);box-shadow:0 0 22px rgba(200,255,0,.35)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:128px 50px 90px}
+
+/* Hero bg video */
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hov1{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,4,10,.91) 0%,rgba(4,4,10,.74) 50%,rgba(4,4,10,.88) 100%)}
+.hov2{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 68% 68% at 65% 50%,rgba(124,58,237,.13) 0%,transparent 60%),radial-gradient(ellipse 38% 50% at 12% 80%,rgba(200,255,0,.07) 0%,transparent 55%)}
+/* fallback poster */
+.hbg-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+
+.hin{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;max-width:1380px;margin:0 auto}
+
+.htag{display:inline-flex;align-items:center;gap:8px;background:var(--glass-s);border:1px solid var(--gb);padding:6px 16px;border-radius:100px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;backdrop-filter:blur(14px)}
+.htag::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+
+.hh1{font-family:'Bebas Neue',sans-serif;font-size:clamp(68px,8.5vw,132px);line-height:.89;letter-spacing:.025em;color:#fff;margin-bottom:24px}
+.hh1 .a{color:var(--accent)}
+.hh1 .s{-webkit-text-stroke:2px rgba(255,255,255,.7);color:transparent}
+
+.hsub{font-size:15.5px;line-height:1.78;color:var(--muted);max-width:420px;margin-bottom:42px}
+.hbtns{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+
+.bp{background:var(--accent);color:#000;padding:13px 28px;border-radius:100px;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;transition:all .3s;display:inline-flex;align-items:center;gap:7px}
+.bp:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(200,255,0,.28)}
+.bo{background:transparent;color:#fff;padding:13px 28px;border-radius:100px;border:1px solid var(--gb);text-decoration:none;font-family:'Syne',sans-serif;font-weight:600;font-size:13.5px;transition:all .3s;backdrop-filter:blur(12px)}
+.bo:hover{border-color:var(--accent);color:var(--accent)}
+.bwa-lg{display:inline-flex;align-items:center;gap:9px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:var(--wa);padding:13px 26px;border-radius:100px;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;transition:all .3s}
+.bwa-lg:hover{background:rgba(37,211,102,.22);transform:translateY(-3px);box-shadow:0 12px 28px rgba(37,211,102,.18)}
+.bwa-lg svg{width:18px;height:18px;fill:currentColor}
+
+/* hero right */
+.hr{position:relative;height:520px}
+.hi{width:100%;height:100%;object-fit:cover;border-radius:28px;filter:brightness(.86) saturate(1.1);border:1px solid var(--gb)}
+.hfc{position:absolute;background:rgba(5,5,12,.84);backdrop-filter:blur(22px);border:1px solid var(--gb);border-radius:18px;padding:15px 20px}
+.hfc.f1{bottom:-22px;left:-36px}
+.hfc.f2{top:24px;right:-26px}
+.fcl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+.fcv{font-family:'Syne',sans-serif;font-weight:800;font-size:23px;color:var(--accent)}
+.fcs{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* MARQUEE */
+.mwrap{overflow:hidden;padding:21px 0;border-top:1px solid var(--gb);border-bottom:1px solid var(--gb);background:var(--glass)}
+.mtrack{display:flex;gap:54px;animation:mq 22s linear infinite;white-space:nowrap}
+.mi{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.1em;color:var(--muted);flex-shrink:0;display:flex;align-items:center;gap:16px}
+.mi .dot{color:var(--accent)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SHARED */
+section{padding:118px 50px;position:relative}
+.inner{max-width:1380px;margin:0 auto}
+.sl{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:17px}
+.sl::before{content:'';width:26px;height:1px;background:var(--accent)}
+.st{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,6vw,94px);line-height:.92;color:#fff;margin-bottom:58px}
+.st em{color:var(--accent);font-style:normal}
+
+/* SKILLS */
+.skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:13px}
+.skcard{background:var(--glass);border:1px solid var(--gb);border-radius:22px;padding:30px;backdrop-filter:blur(24px);transition:all .42s cubic-bezier(.25,.46,.45,.94);position:relative;overflow:hidden}
+.skcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .3s}
+.skcard:hover{transform:translateY(-8px);border-color:rgba(200,255,0,.22);box-shadow:0 26px 68px rgba(0,0,0,.45)}
+.skcard:hover::before{opacity:1}
+.ski{font-size:34px;margin-bottom:16px}
+.skn{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:9px}
+.skt{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* BENTO */
+.bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.bi{border-radius:22px;overflow:hidden;position:relative;cursor:none;background:#0e0e14}
+.bi.c6{grid-column:span 6}
+.bi.c8{grid-column:span 8}
+.bi.c4{grid-column:span 4}
+.bi.c3{grid-column:span 3}
+.bi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.25,.46,.45,.94)}
+.bi:hover img{transform:scale(1.07)}
+
+/* hover boxes */
+.ho{position:absolute;inset:0;pointer-events:none;z-index:5}
+.hb{position:absolute;border:1px solid rgba(200,255,0,.55);background:rgba(200,255,0,.032);border-radius:6px;opacity:0;transition:opacity .22s;pointer-events:none}
+.bi:hover .hb{opacity:1}
+.hb:nth-child(1){width:42%;height:42%;top:8%;left:8%}
+.hb:nth-child(2){width:32%;height:32%;top:11%;left:56%}
+.hb:nth-child(3){width:38%;height:26%;top:54%;left:37%}
+.hb:nth-child(4){width:22%;height:38%;top:47%;left:4%}
+.hb:nth-child(5){width:26%;height:22%;top:68%;left:67%}
+.hb:nth-child(6){width:18%;height:18%;top:5%;left:76%}
+
+.btag{position:absolute;top:13px;left:13px;background:var(--accent);color:#000;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:100px;z-index:10}
+.blabel{position:absolute;bottom:0;left:0;right:0;padding:20px 22px;background:linear-gradient(transparent,rgba(0,0,0,.9));z-index:10;transform:translateY(100%);transition:transform .42s cubic-bezier(.25,.46,.45,.94)}
+.bi:hover .blabel{transform:translateY(0)}
+.blabel h4{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.blabel p{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* PARALLAX */
+.par{height:54vh;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.parbg{position:absolute;inset:-25%;background-size:cover;background-position:center;will-change:transform}
+.partxt{position:relative;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,10vw,155px);color:rgba(255,255,255,.055);letter-spacing:.06em;text-align:center;user-select:none}
+
+/* VIDEOS */
+#videos{background:var(--bg)}
+.pingrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:15px}
+.pingrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+
+/* Video card base */
+.vc{border-radius:22px;overflow:hidden;position:relative;background:#0c0c12;border:1px solid var(--gb);transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s}
+.vc:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 26px 65px rgba(0,0,0,.55)}
+.vc.port{aspect-ratio:9/16}
+.vc.land{aspect-ratio:16/9}
+
+/* Pinterest iframes fill card */
+.vc iframe{width:100%;height:100%;border:none;display:block}
+
+/* Google Drive iframe */
+.vc .gdframe{width:100%;height:100%;border:none;display:block}
+
+.vtag{position:absolute;top:13px;left:13px;z-index:10;background:var(--accent);color:#000;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:100px}
+.vlabel{position:absolute;bottom:0;left:0;right:0;z-index:10;padding:18px 22px;background:linear-gradient(transparent,rgba(0,0,0,.92));transform:translateY(100%);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}
+.vc:hover .vlabel{transform:translateY(0)}
+.vlabel h4{font-family:'Syne',sans-serif;font-weight:700;font-size:14px}
+.vlabel p{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* click shield (so hover works, click opens pin) */
+.vshield{position:absolute;inset:0;z-index:9;cursor:pointer}
+
+/* PROJECTS */
+.plist{display:flex;flex-direction:column;gap:1px}
+.prow{display:grid;grid-template-columns:54px 1fr auto auto;align-items:center;gap:22px;padding:27px 0;border-bottom:1px solid var(--gb);transition:all .35s;cursor:none;position:relative}
+.prow::before{content:'';position:absolute;left:-50px;right:-50px;top:0;bottom:0;background:var(--glass);opacity:0;transition:opacity .3s;backdrop-filter:blur(14px)}
+.prow:hover::before{opacity:1}
+.prow:hover{padding-left:16px}
+.pnum{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--muted);position:relative;z-index:1}
+.pinfo{position:relative;z-index:1}
+.pname{font-family:'Syne',sans-serif;font-weight:700;font-size:21px;margin-bottom:3px}
+.pdesc{font-size:13px;color:var(--muted)}
+.ptags{display:flex;gap:7px;position:relative;z-index:1}
+.ptag{background:var(--glass);border:1px solid var(--gb);padding:4px 12px;border-radius:100px;font-size:11px;color:var(--muted)}
+.plnk{width:42px;height:42px;border-radius:50%;border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;color:var(--text);text-decoration:none;font-size:18px;transition:all .3s;position:relative;z-index:1}
+.plnk:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+
+/* ABOUT */
+#about{background:linear-gradient(135deg,rgba(124,58,237,.07) 0%,transparent 55%)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.abig{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5.5vw,80px);line-height:.92;color:#fff;margin-bottom:30px}
+.abig em{color:var(--accent);font-style:normal}
+.ap{font-size:15.5px;line-height:1.8;color:var(--muted);margin-bottom:19px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:38px}
+.sc{background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:24px;backdrop-filter:blur(24px)}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:54px;color:var(--accent);line-height:1}
+.slb{font-size:12px;color:var(--muted);margin-top:3px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tp{background:var(--glass);border:1px solid var(--gb);border-radius:14px;padding:16px 12px;text-align:center;backdrop-filter:blur(24px);transition:all .3s}
+.tp:hover{border-color:rgba(200,255,0,.28);transform:translateY(-5px)}
+.ti{font-size:22px;margin-bottom:7px}
+.tn{font-size:11px;color:var(--muted)}
+
+/* CONTACT */
+#contact{text-align:center;background:linear-gradient(180deg,transparent,rgba(200,255,0,.025))}
+.ctbig{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,10vw,170px);line-height:.87;color:#fff;margin:40px 0;position:relative}
+.ctbig::after{content:attr(data-text);position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.12;transform:translate(5px,5px)}
+.ctemail{display:inline-block;font-family:'Syne',sans-serif;font-weight:700;font-size:21px;color:var(--accent);text-decoration:none;border-bottom:2px solid transparent;transition:border-color .3s;word-break:break-all}
+.ctemail:hover{border-color:var(--accent)}
+.ctlinks{margin-top:50px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.bwa-ct{display:inline-flex;align-items:center;gap:9px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:var(--wa);padding:14px 28px;border-radius:100px;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;transition:all .3s}
+.bwa-ct:hover{background:rgba(37,211,102,.22);transform:translateY(-3px);box-shadow:0 12px 28px rgba(37,211,102,.2)}
+.bwa-ct svg{width:18px;height:18px;fill:currentColor}
+
+/* FOOTER */
+footer{padding:34px 50px;border-top:1px solid var(--gb);display:flex;justify-content:space-between;align-items:center;background:rgba(4,4,10,.94);flex-wrap:wrap;gap:14px}
+.flogo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px}
+.flogo span{color:var(--accent)}
+.fcopy{font-size:12px;color:var(--muted)}
+.flinks{display:flex;gap:22px}
+.flinks a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--accent)}
+
+/* divider */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--gb),transparent);margin:0 50px}
+
+/* responsive */
+@media(max-width:900px){
+  nav{padding:13px 20px}
+  .nlinks{display:none}
+  section{padding:76px 20px}
+  .hin,.agrid{grid-template-columns:1fr}
+  .hr{display:none}
+  .pingrid{grid-template-columns:1fr 1fr}
+  .pingrid2{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+  .prow{grid-template-columns:36px 1fr auto}
+  .ptags{display:none}
+  .bi.c6,.bi.c8,.bi.c4,.bi.c3{grid-column:span 12}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="sp"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nlogo">Y<span>.</span>Design Co.</div>
+  <ul class="nlinks">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nact">
+    <a href="https://wa.me/919057586460" target="_blank" class="bwa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.285 7.047L.787 23.267 5.19 21.8A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.023 0-3.908-.572-5.508-1.56l-.394-.235-3.797 1.222 1.193-3.683-.258-.405A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#contact" class="ncta">Let's Talk →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Dark abstract BG video -->
+  <div class="hbg">
+    <!-- Using a reliable dark abstract MP4. Pinterest link can't be embedded directly as video bg. -->
+    <video autoplay muted loop playsinline id="heroVid">
+      <!-- Trying a public dark abstract video source -->
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-dark-digital-universe-background-4617-large.mp4" type="video/mp4">
+    </video>
+    <!-- Fallback: your design image as poster if video fails -->
+    <img class="hbg-poster" src="https://i.pinimg.com/1200x/a3/d1/f4/a3d1f47210450a6a2fef8ee7d99df607.jpg" alt="" id="heroPoster">
+  </div>
+  <div class="hov1"></div>
+  <div class="hov2"></div>
+
+  <div class="hin">
+    <div>
+      <div class="htag">Available for projects</div>
+      <h1 class="hh1">
+        <span class="hw">Creative</span><br>
+        <span class="hw a">Design</span><br>
+        <span class="hw s">Studio</span>
+      </h1>
+      <p class="hsub">I'm Yashendra — graphic designer, video editor &amp; web developer crafting bold digital experiences that leave a lasting mark.</p>
+      <div class="hbtns">
+        <a href="#work" class="bp">View Work ↓</a>
+        <a href="https://wa.me/919057586460" target="_blank" class="bwa-lg">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.285 7.047L.787 23.267 5.19 21.8A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.023 0-3.908-.572-5.508-1.56l-.394-.235-3.797 1.222 1.193-3.683-.258-.405A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          +91 9057586460
+        </a>
+        <a href="#contact" class="bo">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hr">
+      <img src="https://i.pinimg.com/1200x/93/74/43/937443fdfb658511a6285bcd1fae3c74.jpg" class="hi" alt="hero">
+      <div class="hfc f1"><div class="fcl">Projects Done</div><div class="fcv">50+</div><div class="fcs">Brands &amp; studios</div></div>
+      <div class="hfc f2"><div class="fcl">Experience</div><div class="fcv">5+ Yrs</div><div class="fcs">Multi-disciplinary</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mwrap">
+  <div class="mtrack" id="mq">
+    <span class="mi">Graphic Design <span class="dot">✦</span></span>
+    <span class="mi">Motion Graphics <span class="dot">✦</span></span>
+    <span class="mi">Video Editing <span class="dot">✦</span></span>
+    <span class="mi">Web Development <span class="dot">✦</span></span>
+    <span class="mi">React Native <span class="dot">✦</span></span>
+    <span class="mi">After Effects <span class="dot">✦</span></span>
+    <span class="mi">Adobe Premiere <span class="dot">✦</span></span>
+    <span class="mi">Illustrator <span class="dot">✦</span></span>
+    <span class="mi">Graphic Design <span class="dot">✦</span></span>
+    <span class="mi">Motion Graphics <span class="dot">✦</span></span>
+    <span class="mi">Video Editing <span class="dot">✦</span></span>
+    <span class="mi">Web Development <span class="dot">✦</span></span>
+    <span class="mi">React Native <span class="dot">✦</span></span>
+    <span class="mi">After Effects <span class="dot">✦</span></span>
+    <span class="mi">Adobe Premiere <span class="dot">✦</span></span>
+    <span class="mi">Illustrator <span class="dot">✦</span></span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="inner">
+    <div class="sl">Expertise</div>
+    <h2 class="st">What I <em>Do</em></h2>
+    <div class="skgrid">
+      <div class="skcard"><div class="ski">🎨</div><div class="skn">Graphic Design</div><div class="skt">Brand identity, logo design, visual communication, print &amp; digital. Adobe Illustrator · Photoshop · InDesign</div></div>
+      <div class="skcard"><div class="ski">🎬</div><div class="skn">Video Editing</div><div class="skt">Commercial edits, short-form content, cinematic cuts, color grading. Adobe Premiere Pro · DaVinci Resolve</div></div>
+      <div class="skcard"><div class="ski">✨</div><div class="skn">Motion Graphics</div><div class="skt">Animated titles, kinetic typography, broadcast graphics, 2D animation. After Effects · Lottie</div></div>
+      <div class="skcard"><div class="ski">💻</div><div class="skn">Web Development</div><div class="skt">Full-stack design &amp; development, responsive apps, modern interactions. React · React Native · HTML · JS · SQL</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- BENTO WORK -->
+<section id="work">
+  <div class="inner">
+    <div class="sl">Portfolio</div>
+    <h2 class="st">Selected <em>Work</em></h2>
+    <div class="bgrid">
+      <div class="bi c6" style="height:380px"><img src="https://i.pinimg.com/1200x/60/ce/80/60ce80d4d4119dba61b8d3f5be13cdaf.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Brand Design</span><div class="blabel"><h4>Brand Identity</h4><p>Visual storytelling systems</p></div></div>
+      <div class="bi c6" style="height:380px"><img src="https://i.pinimg.com/1200x/a7/1c/e3/a71ce36e3dad4c844a3c55b9bde0ed7b.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Art Direction</span><div class="blabel"><h4>Visual Art Direction</h4><p>Color &amp; composition</p></div></div>
+      <div class="bi c8" style="height:340px"><img src="https://i.pinimg.com/1200x/fc/51/41/fc5141a240ec711ca69f65a49178d6e8.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Motion</span><div class="blabel"><h4>Motion Design</h4><p>Dynamic visual systems</p></div></div>
+      <div class="bi c4" style="height:340px"><img src="https://i.pinimg.com/1200x/b8/d8/09/b8d80912065cdd07f6ff7cb0dd26496e.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Editorial</span><div class="blabel"><h4>Editorial Layout</h4><p>Typography mastery</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/5f/84/f4/5f84f4c42f997536ed04a8f585682742.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Poster</span><div class="blabel"><h4>Poster Design</h4><p>Conceptual &amp; creative</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/82/49/6e/82496ea1fc5423b494d14023f5ee3403.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Illustration</span><div class="blabel"><h4>Digital Illustration</h4><p>Mixed media &amp; concept</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/3a/c3/83/3ac3838a6485c44c71373109b0e1052c.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Visual</span><div class="blabel"><h4>Visual Identity</h4><p>Brand language</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/be/21/85/be2185104579a81f2a04b6dec08266b1.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Social</span><div class="blabel"><h4>Social Media Design</h4><p>Campaign visuals</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/96/d9/03/96d903c1b4215421449488887f7277d6.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Concept</span><div class="blabel"><h4>Conceptual Work</h4><p>Abstract exploration</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/94/18/14/94181445b416be88e9cb5494c1ab3d2a.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Digital Art</span><div class="blabel"><h4>Digital Artwork</h4><p>Fine digital creation</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/b7/6a/40/b76a4084a91fea85676be2631f709549.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">Type</span><div class="blabel"><h4>Typography</h4><p>Display &amp; experimental</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/01/fa/c6/01fac6aeeddc525a28458648a7c90d67.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">UI/UX</span><div class="blabel"><h4>UI / UX Design</h4><p>Interface &amp; experience</p></div></div>
+      <div class="bi c4" style="height:300px"><img src="https://i.pinimg.com/736x/c0/48/af/c048af93d292c307ee8eb0d96d835256.jpg" alt=""><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="btag">UI/UX</span><div class="blabel"><h4>UI / UX Design</h4><p>Interface &amp; experience</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX -->
+<div class="par">
+  <div class="parbg" id="parBg" style="background-image:url(');filter:brightness(.11) saturate(0)"></div>
+  <div class="partxt">YASHENDRA DESIGN CO.</div>
+</div>
+
+<!-- VIDEO SECTION -->
+<section id="videos">
+  <div class="inner">
+    <div class="sl">Motion Work</div>
+    <h2 class="st">Video <em>Edits</em></h2>
+
+    <!-- Note about Pinterest -->
+    <p style="font-size:12px;color:var(--muted);margin-bottom:18px;letter-spacing:.06em;background:var(--glass);border:1px solid var(--gb);border-radius:12px;padding:12px 18px;display:inline-block">
+      ↓ videos — click card to open  &nbsp;·&nbsp; Google Drive videos play inline on scroll
+    </p>
+
+    <!-- Portrait Pinterest videos (9:16) -->
+    
+
+    <!-- Google Drive Videos -->
+    <p style="font-size:11px;color:var(--muted);margin-bottom:14px;letter-spacing:.08em;text-transform:uppercase">Google Drive Edits — autoplay when scrolled into view</p>
+    <div class="pingrid" style="margin-bottom:14px">
+      <div class="vc land" id="gd1"><iframe class="gdframe" src="https://drive.google.com/file/d/1dHdFZ0SsZGHjYrCF7HZClQ21tQAYH-ca/preview" allow="autoplay" allowfullscreen loading="lazy" title="Drive Edit 1"></iframe><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="vtag">Drive 01</span><div class="vlabel"><h4>Drive Edit</h4><p>Full production</p></div></div>
+      <div class="vc land" id="gd2"><iframe class="gdframe" src="https://drive.google.com/file/d/1BsfcVn5UagAZH9u3SLheqakMcqNfK1hl/preview" allow="autoplay" allowfullscreen loading="lazy" title="Drive Edit 2"></iframe><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="vtag">Drive 02</span><div class="vlabel"><h4>Cinematic Edit</h4><p>Motion &amp; grade</p></div></div>
+      <div class="vc land" id="gd3"><iframe class="gdframe" src="https://drive.google.com/file/d/1RbADsHAGhM0Uu9YsCI00TAXkGvlIhqRK/preview" allow="autoplay" allowfullscreen loading="lazy" title="Drive Edit 3"></iframe><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="vtag">Drive 03</span><div class="vlabel"><h4>Brand Film</h4><p>Corporate storytelling</p></div></div>
+    </div>
+    <div class="pingrid2">
+      <div class="vc land" id="gd4"><iframe class="gdframe" src="https://drive.google.com/file/d/15qRlZ7p8-3cUs3ZJ_RIJ3c4xsE6oG_1Z/preview" allow="autoplay" allowfullscreen loading="lazy" title="Drive Edit 4"></iframe><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="vtag">Drive 04</span><div class="vlabel"><h4>Product Showcase</h4><p>Commercial</p></div></div>
+      <div class="vc land" id="gd5"><iframe class="gdframe" src="https://drive.google.com/file/d/1YIQ2owV0Iyf3Mspd5ghz2Kw9xVlTiPhd/preview" allow="autoplay" allowfullscreen loading="lazy" title="Drive Edit 5"></iframe><div class="ho"><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div><div class="hb"></div></div><span class="vtag">Drive 05</span><div class="vlabel"><h4>Social Reel</h4><p>Short-form content</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="inner">
+    <div class="sl">Client Work</div>
+    <h2 class="st">Live <em>Projects</em></h2>
+    <div class="plist">
+      <div class="prow"><div class="pnum">01</div><div class="pinfo"><div class="pname">8x Sport</div><div class="pdesc">customize sports clothing &amp; development for a creativity</div></div><div class="ptags"><span class="ptag">Web Dev</span><span class="ptag">Branding</span></div><a href="https://www.8xsports.in/" target="_blank" class="plnk">↗</a></div>
+      <div class="prow"><div class="pnum">02</div><div class="pinfo"><div class="pname">MBLD Studio</div><div class="pdesc">Brand identity, web design &amp; development for a creative studio</div></div><div class="ptags"><span class="ptag">Web Dev</span><span class="ptag">Branding</span></div><a href="https://www.mbldstudio.com/" target="_blank" class="plnk">↗</a></div>
+      <div class="prow"><div class="pnum">03</div><div class="pinfo"><div class="pname">Shubh Global Chemical</div><div class="pdesc">Corporate website &amp; digital presence for chemical traders</div></div><div class="ptags"><span class="ptag">Web Dev</span><span class="ptag">UI/UX</span></div><a href="https://shubhglobaltraders.com/" target="_blank" class="plnk">↗</a></div>
+      <div class="prow"><div class="pnum">04</div><div class="pinfo"><div class="pname">Madhav Chemical</div><div class="pdesc">Industrial brand site with product catalog &amp; digital marketing</div></div><div class="ptags"><span class="ptag">Branding</span><span class="ptag">Web Dev</span></div><a href="https://madhavchem.com/" target="_blank" class="plnk">↗</a></div>
+      <div class="prow"><div class="pnum">05</div><div class="pinfo"><div class="pname">Landmark Biotech</div><div class="pdesc">Scientific company website with modern UI &amp; content strategy</div></div><div class="ptags"><span class="ptag">Web Dev</span><span class="ptag">Design</span></div><a href="https://landmarkbiotech.com/" target="_blank" class="plnk">↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="agrid">
+      <div>
+        <div class="sl">About Me</div>
+        <div class="abig">Crafting <em>Bold</em><br>Digital<br>Worlds.</div>
+        <p class="ap">I'm Yashendra, a multidisciplinary creative based in India. I blend design thinking with technical execution to deliver experiences that are both beautiful and functional.</p>
+        <p class="ap">From motion graphics for brand campaigns to full-stack web builds — I bring the same obsession for detail to every medium I touch.</p>
+        <div class="sgrid">
+          <div class="sc"><div class="snum">50+</div><div class="slb">Projects delivered</div></div>
+          <div class="sc"><div class="snum">4</div><div class="slb">Live client websites</div></div>
+          <div class="sc"><div class="snum">5+</div><div class="slb">Years experience</div></div>
+          <div class="sc"><div class="snum">∞</div><div class="slb">Creative ideas daily</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sl">Tool Belt</div><br>
+        <div class="tgrid">
+          <div class="tp"><div class="ti">🎞️</div><div class="tn">Premiere Pro</div></div>
+          <div class="tp"><div class="ti">✨</div><div class="tn">After Effects</div></div>
+          <div class="tp"><div class="ti">🖊️</div><div class="tn">Illustrator</div></div>
+          <div class="tp"><div class="ti">⚛️</div><div class="tn">React</div></div>
+          <div class="tp"><div class="ti">📱</div><div class="tn">React Native</div></div>
+          <div class="tp"><div class="ti">🗄️</div><div class="tn">SQL</div></div>
+          <div class="tp"><div class="ti">🌐</div><div class="tn">HTML / CSS</div></div>
+          <div class="tp"><div class="ti">⚡</div><div class="tn">JavaScript</div></div>
+          <div class="tp"><div class="ti">🎨</div><div class="tn">Photoshop</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="sl" style="justify-content:center">Let's Collaborate</div>
+    <div class="ctbig" data-text="LET'S WORK">LET'S WORK</div>
+    <p style="font-size:16.5px;color:var(--muted);margin-bottom:38px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.75">Have a project in mind? Let's create something extraordinary. I'm just a message away.</p>
+    <a href="mailto:yashendrajainoffical@gmail.com" class="ctemail">yashendrajainoffical@gmail.com</a>
+    <div class="ctlinks">
+      <a href="https://wa.me/919057586460" target="_blank" class="bwa-ct">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.285 7.047L.787 23.267 5.19 21.8A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.023 0-3.908-.572-5.508-1.56l-.394-.235-3.797 1.222 1.193-3.683-.258-.405A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp: +91 9057586460
+      </a>
+      <a href="mailto:yashendrajainoffical@gmail.com" class="bp">Send Email →</a>
+      <a href="" target="_blank" class="bo">View Edits ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Y<span>.</span>Design Co.</div>
+  <div class="fcopy">© 2025 Yashendra Design Co. All rights reserved.</div>
+  <div class="flinks">
+    <a href="#work">Work</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function raf(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf)})();
+document.querySelectorAll('a,button,.bi,.skcard,.prow,.vc,.tp').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+});
+
+/* SCROLL PROGRESS */
+const sp=document.getElementById('sp');
+window.addEventListener('scroll',()=>{sp.style.transform=`scaleX(${window.scrollY/(document.body.scrollHeight-window.innerHeight)})`});
+
+/* HERO VIDEO — hide if network error, fallback to poster */
+const hv=document.getElementById('heroVid');
+if(hv){
+  hv.addEventListener('error',()=>{hv.style.display='none'});
+  hv.addEventListener('suspend',()=>{/* fine */});
+}
+
+/* HERO GSAP */
+gsap.timeline({delay:.15})
+  .from('.htag',{opacity:0,y:18,duration:.55,ease:'power2.out'})
+  .from('.hw',{opacity:0,y:65,duration:.82,stagger:.11,ease:'power3.out'},'-=.2')
+  .from('.hsub',{opacity:0,y:28,duration:.58,ease:'power2.out'},'-=.4')
+  .from('.hbtns > *',{opacity:0,y:18,duration:.45,stagger:.09,ease:'power2.out'},'-=.3')
+  .from('.hfc',{opacity:0,scale:.82,duration:.55,stagger:.18,ease:'back.out(1.7)'},'-=.3')
+  .from('.hi',{scale:1.14,duration:1.35,ease:'power2.out'},0.25);
+
+/* SCROLL ANIMS */
+gsap.utils.toArray('.sl,.st,.skcard,.prow,.sc,.tp,.abig,.ap').forEach(el=>{
+  gsap.from(el,{scrollTrigger:{trigger:el,start:'top 87%'},opacity:0,y:40,duration:.72,ease:'power2.out'});
+});
+gsap.utils.toArray('.bi').forEach((el,i)=>{
+  gsap.from(el,{scrollTrigger:{trigger:el,start:'top 92%'},opacity:0,y:52,scale:.95,duration:.78,ease:'power2.out',delay:i*.035});
+});
+gsap.utils.toArray('.vc').forEach((el,i)=>{
+  gsap.from(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:0,y:55,duration:.68,ease:'power2.out',delay:i*.07});
+});
+gsap.from('.ctbig',{scrollTrigger:{trigger:'.ctbig',start:'top 82%'},opacity:0,y:75,skewY:2,duration:1.05,ease:'power3.out'});
+
+/* PARALLAX */
+const pb=document.getElementById('parBg');
+if(pb){gsap.to(pb,{y:'22%',ease:'none',scrollTrigger:{trigger:'.par',start:'top bottom',end:'bottom top',scrub:true}})}
+
+/* BENTO HOVER BOXES */
+document.querySelectorAll('.bi,.vc').forEach(item=>{
+  const bs=item.querySelectorAll('.hb');
+  item.addEventListener('mouseenter',()=>{
+    bs.forEach((b,i)=>{
+      gsap.to(b,{opacity:1,duration:.22,delay:i*.04});
+      gsap.to(b,{x:(Math.random()-.5)*13,y:(Math.random()-.5)*13,duration:2.4,repeat:-1,yoyo:true,ease:'sine.inOut'});
+    });
+  });
+  item.addEventListener('mouseleave',()=>{
+    bs.forEach(b=>{gsap.to(b,{opacity:0,duration:.18});gsap.killTweensOf(b);gsap.set(b,{x:0,y:0})});
+  });
+});
+
+/* MARQUEE PAUSE */
+const mq=document.getElementById('mq');
+if(mq){
+  mq.parentElement.addEventListener('mouseenter',()=>mq.style.animationPlayState='paused');
+  mq.parentElement.addEventListener('mouseleave',()=>mq.style.animationPlayState='running');
+}
+
+/* NAV ACTIVE */
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nlinks a');
+window.addEventListener('scroll',()=>{
+  let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-210)c=s.id});
+  nls.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')===`#${c}`)});
+});
+</script>
+</body>
+</html>
