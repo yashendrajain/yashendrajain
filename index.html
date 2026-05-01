@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yashendra Design Co. — Creative Studio</title>
+<title>Yashendra Design Co. — Graphic Designer, Video Editor & Web Developer | Jaipur, India</title>
+<meta name="description" content="Yashendra Design Co. is a multidisciplinary creative studio specialising in graphic design, video editing, motion graphics, UI/UX design, and web development. 20+ projects, 3+ years, 100+ clients.">
+<meta name="keywords" content="graphic designer, video editor, motion graphics, UI UX designer, web developer, React developer, portfolio, Jaipur, India, Yashendra, brand identity, After Effects, Premiere Pro">
+<meta name="author" content="Yashendra Jain">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Yashendra Design Co. — Creative Studio">
+<meta property="og:description" content="Graphic design, video editing, motion graphics & web development. Bold digital experiences from Jaipur, India.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yashendra Design Co.">
+<link rel="canonical" href="https://yashendradesign.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
@@ -185,7 +195,16 @@ nav {
   border-radius: 100px; font-size: 12px; font-weight: 700;
   text-decoration: none; font-family: 'Syne', sans-serif; transition: all .3s;
 }
-.n-cta:hover { box-shadow: 0 0 28px rgba(200,255,0,.4); transform: scale(1.03); }
+.n-cv {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--glass-h); border: 1px solid var(--border);
+  color: var(--white); padding: 8px 18px; border-radius: 100px;
+  text-decoration: none; font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 11.5px; transition: all .3s;
+  white-space: nowrap;
+}
+.n-cv:hover { border-color: var(--acc); color: var(--acc); transform: translateY(-2px); }
+.n-cv svg { width: 12px; fill: currentColor; }
 
 /* ════════════════════════════════════════
    HERO — FULL REDESIGN
@@ -405,7 +424,7 @@ section { padding: 130px 52px; position: relative; }
    SKILLS
 ════════════════════════════════════════ */
 #skills { background: var(--bg); }
-.sk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .sk-card {
   background: var(--glass); border: 1px solid var(--border);
   border-radius: var(--r2); padding: 34px 28px;
@@ -437,65 +456,147 @@ section { padding: 130px 52px; position: relative; }
 .sk-tools { font-size: 12.5px; color: var(--muted); line-height: 1.7; position: relative; z-index: 1; }
 
 /* ════════════════════════════════════════
-   BENTO WORK GRID
+   BENTO WORK GRID — TRUE BENTO DESIGN
 ════════════════════════════════════════ */
 #work { background: var(--bg2); }
-.b-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
-.b-item {
-  border-radius: var(--r2); overflow: hidden; position: relative;
-  background: #0c0c14; cursor: none;
+
+/* Main bento wrapper — CSS grid with named areas */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 100px;
+  gap: 14px;
+}
+
+/* Each bento cell */
+.bn {
+  border-radius: 24px; overflow: hidden; position: relative;
+  background: #0d0d14; cursor: none;
   border: 1px solid var(--border);
-  transition: border-color .3s;
+  transition: border-color .4s ease, box-shadow .4s ease, transform .4s cubic-bezier(.25,.46,.45,.94);
+  will-change: transform;
 }
-.b-item:hover { border-color: rgba(200,255,0,.15); }
+.bn:hover {
+  border-color: rgba(200,255,0,.2);
+  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+  transform: translateY(-4px) scale(1.005);
+}
 
-.b-item.s6 { grid-column: span 6; }
-.b-item.s7 { grid-column: span 7; }
-.b-item.s5 { grid-column: span 5; }
-.b-item.s8 { grid-column: span 8; }
-.b-item.s4 { grid-column: span 4; }
-.b-item.s3 { grid-column: span 3; }
-.b-item.s9 { grid-column: span 9; }
+/* Column span helpers */
+.bn.c5  { grid-column: span 5; }
+.bn.c7  { grid-column: span 7; }
+.bn.c4  { grid-column: span 4; }
+.bn.c8  { grid-column: span 8; }
+.bn.c6  { grid-column: span 6; }
+.bn.c3  { grid-column: span 3; }
+.bn.c9  { grid-column: span 9; }
+.bn.c12 { grid-column: span 12; }
 
-.b-item img {
+/* Row span helpers */
+.bn.r3  { grid-row: span 3; }
+.bn.r4  { grid-row: span 4; }
+.bn.r5  { grid-row: span 5; }
+.bn.r6  { grid-row: span 6; }
+.bn.r7  { grid-row: span 7; }
+.bn.r8  { grid-row: span 8; }
+
+/* Image fill */
+.bn img {
   width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform .8s cubic-bezier(.25,.46,.45,.94), filter .4s;
-  filter: brightness(.9) saturate(1.05);
+  transition: transform .85s cubic-bezier(.25,.46,.45,.94), filter .4s;
+  filter: brightness(.88) saturate(1.05);
 }
-.b-item:hover img { transform: scale(1.07); filter: brightness(1) saturate(1.1); }
+.bn:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.12); }
 
-/* hover multi-boxes */
-.b-boxes { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.b-box {
-  position: absolute; border-radius: 6px; opacity: 0;
-  border: 1px solid rgba(200,255,0,.55);
-  background: rgba(200,255,0,.025);
-  pointer-events: none;
-}
-.b-item:hover .b-box { opacity: 1; }
-.b-box:nth-child(1) { width:40%;height:42%;top:8%;left:7%; }
-.b-box:nth-child(2) { width:30%;height:30%;top:10%;left:54%; }
-.b-box:nth-child(3) { width:36%;height:26%;top:55%;left:36%; }
-.b-box:nth-child(4) { width:20%;height:36%;top:46%;left:4%; }
-.b-box:nth-child(5) { width:25%;height:22%;top:68%;left:65%; }
-.b-box:nth-child(6) { width:16%;height:18%;top:5%;left:76%; }
-
-.b-tag {
+/* Tag chip */
+.bn-tag {
   position: absolute; top: 14px; left: 14px; z-index: 10;
   background: var(--acc); color: #000;
   font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
   padding: 4px 12px; border-radius: 100px;
 }
-.b-info {
+
+/* Hover reveal label */
+.bn-info {
   position: absolute; bottom: 0; left: 0; right: 0; z-index: 10;
-  padding: 24px 22px;
-  background: linear-gradient(transparent, rgba(0,0,0,.92));
+  padding: 28px 22px 22px;
+  background: linear-gradient(transparent, rgba(4,4,10,.94));
   transform: translateY(100%);
   transition: transform .45s cubic-bezier(.25,.46,.45,.94);
 }
-.b-item:hover .b-info { transform: translateY(0); }
-.b-info h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 3px; }
-.b-info p { font-size: 12px; color: var(--muted); }
+.bn:hover .bn-info { transform: translateY(0); }
+.bn-info h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+.bn-info p  { font-size: 12px; color: var(--muted); }
+
+/* Special bento cards with dark glass + text (no image) */
+.bn.is-text {
+  display: flex; flex-direction: column;
+  justify-content: space-between; padding: 28px;
+  background: var(--glass); backdrop-filter: blur(20px);
+}
+.bn.is-text:hover { background: var(--glass-h); }
+.bn-txt-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 6vw, 88px); line-height: 1;
+  color: var(--acc);
+}
+.bn-txt-label {
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.bn-txt-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: clamp(18px, 2.2vw, 28px); line-height: 1.2;
+  color: var(--white);
+}
+.bn-txt-sub { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+.bn-txt-arrow {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--border); display: flex;
+  align-items: center; justify-content: center;
+  color: var(--white); font-size: 18px; text-decoration: none;
+  transition: all .3s; margin-top: 16px; align-self: flex-start;
+}
+.bn-txt-arrow:hover { background: var(--acc); color: #000; border-color: var(--acc); }
+
+/* Accent gradient card */
+.bn.is-accent {
+  background: linear-gradient(135deg, rgba(200,255,0,.12) 0%, rgba(124,58,237,.15) 100%);
+  border-color: rgba(200,255,0,.15);
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; padding: 32px;
+  backdrop-filter: blur(20px);
+}
+.bn.is-accent .big-char {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 10vw, 140px); line-height: 1;
+  color: var(--acc); opacity: .12;
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  user-select: none; pointer-events: none;
+}
+.bn.is-accent .acc-inner { position: relative; z-index: 1; }
+.bn.is-accent .acc-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(22px, 3vw, 36px); color: var(--white);
+  margin-bottom: 10px; line-height: 1.1;
+}
+.bn.is-accent .acc-sub { font-size: 13px; color: var(--muted); }
+
+/* Responsive bento */
+@media (max-width: 900px) {
+  .bento-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 80px; gap: 10px; }
+  .bn.c5,.bn.c7,.bn.c4,.bn.c8,.bn.c6,.bn.c3,.bn.c9,.bn.c12 { grid-column: span 6; }
+  .bn.r3,.bn.r4 { grid-row: span 3; }
+  .bn.r5,.bn.r6,.bn.r7,.bn.r8 { grid-row: span 4; }
+}
+@media (max-width: 600px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 90px; gap: 8px; }
+  .bn.c5,.bn.c7,.bn.c4,.bn.c8,.bn.c6,.bn.c3,.bn.c9,.bn.c12 { grid-column: span 2; }
+  .bn.r3,.bn.r4,.bn.r5,.bn.r6,.bn.r7,.bn.r8 { grid-row: span 3; }
+  .bn-txt-num { font-size: 48px; }
+  .bn.is-text { padding: 18px; }
+}
 
 /* ════════════════════════════════════════
    HORIZONTAL SCROLL STRIP
@@ -623,31 +724,35 @@ section { padding: 130px 52px; position: relative; }
 .p-link:hover { background: var(--acc); color: #000; border-color: var(--acc); transform: rotate(-45deg); }
 
 /* ════════════════════════════════════════
-   ABOUT
+   ABOUT — REDESIGNED
 ════════════════════════════════════════ */
 #about {
   background: var(--bg2);
   background-image: radial-gradient(ellipse 60% 50% at 0% 50%, rgba(124,58,237,.08), transparent);
 }
-.a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
-.a-big {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(48px,6vw,88px); line-height: .9;
-  color: var(--white); margin-bottom: 32px; overflow: hidden;
+.a-statement {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: clamp(26px, 4vw, 52px); line-height: 1.2;
+  color: var(--white); margin-bottom: 60px; max-width: 900px;
 }
+.a-statement em { color: var(--acc); font-style: normal; }
+.a-muted { color: rgba(255,255,255,.22); }
+.a-muted2 { color: rgba(255,255,255,.55); }
+.a-two-col { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+.a-exp-row { display: flex; flex-direction: column; gap: 20px; }
+.a-exp-item { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.a-exp-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.a-exp-val { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--white); line-height: 1; }
+.a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+.a-big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px,6vw,88px); line-height: .9; color: var(--white); margin-bottom: 32px; overflow: hidden; }
 .a-big em { color: var(--acc); font-style: normal; }
 .a-p { font-size: 15px; line-height: 1.82; color: var(--muted); margin-bottom: 22px; }
-.a-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 44px; }
-.a-stat {
-  background: var(--glass); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 24px;
-  backdrop-filter: blur(20px); transition: border-color .3s, transform .3s;
-}
+.a-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.a-stat { background: var(--glass); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; backdrop-filter: blur(20px); transition: border-color .3s, transform .3s; }
 .a-stat:hover { border-color: rgba(200,255,0,.2); transform: translateY(-4px); }
 .a-stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--acc); line-height: 1; }
 .a-stat-l { font-size: 11.5px; color: var(--muted); margin-top: 4px; letter-spacing: .06em; }
-
-.tools-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.tools-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; }
 .tool {
   background: var(--glass); border: 1px solid var(--border);
   border-radius: var(--r); padding: 18px 14px; text-align: center;
@@ -742,22 +847,60 @@ footer {
   .nav-links { display: none; }
   section { padding: 90px 24px; }
   .hero-main { padding: 40px 24px; }
-  .hero-topbar { padding: 130px 24px 0; }
-  .hero-meta { gap: 28px; }
+  .hero-topbar { padding: 115px 20px 0; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero-scroll-hint { display: none; }
+  .hero-main { padding: 28px 20px; }
+  .hero-meta { gap: 16px; margin-top: 32px; flex-wrap: wrap; justify-content: center; }
   .hero-meta-sep { display: none; }
+  .hero-meta-item { min-width: 70px; }
+  .meta-num { font-size: 30px; }
+  .meta-label { font-size: 9px; }
+  .hero-ctas { gap: 8px; margin-top: 28px; }
+  .btn-main,.btn-ghost,.btn-wa-hero { padding: 11px 18px; font-size: 13px; gap: 6px; }
   .v-grid3 { grid-template-columns: 1fr 1fr; }
-  .p-row { grid-template-columns: 40px 1fr auto; }
+  .v-grid2 { grid-template-columns: 1fr; }
+  .p-row { grid-template-columns: 36px 1fr auto; gap: 12px; padding: 20px 0; }
   .p-tags { display: none; }
+  .p-name { font-size: 16px; }
+  .p-desc { font-size: 12px; }
   .b-item.s6,.b-item.s7,.b-item.s5,.b-item.s8,.b-item.s4,.b-item.s3,.b-item.s9 { grid-column: span 12; }
+  .b-item { height: 220px !important; }
   .sk-grid { grid-template-columns: 1fr 1fr; }
-  .ct-big { font-size: clamp(52px,16vw,100px); }
-  footer { flex-direction: column; text-align: center; }
+  .ct-big { font-size: clamp(44px,13vw,90px); }
+  footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+  .s-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .s-desc { max-width: 100%; }
+  .sw-grid { grid-template-columns: 1fr !important; }
+  .sw-img { height: 220px !important; }
+  .a-two-col { grid-template-columns: 1fr; gap: 40px; }
+  .tools-grid { grid-template-columns: repeat(4,1fr) !important; }
+  .a-statement { font-size: clamp(22px,5vw,34px); margin-bottom:32px; }
+  .loader-pct { right: 20px; bottom: 28px; font-size: 56px; }
+  .loader-label { left: 20px; bottom: 34px; }
+  .nav-r { gap: 6px; }
+  .n-wa { padding: 6px 10px; font-size: 10.5px; }
+  .n-cv { padding: 6px 10px; font-size: 10.5px; }
+  .n-cta { padding: 6px 12px; font-size: 10.5px; }
 }
 @media (max-width: 600px) {
+  nav { padding: 10px 16px; }
+  .n-cv { display: none; }
+  .n-wa span { display: none; }
   .sk-grid { grid-template-columns: 1fr; }
   .v-grid3 { grid-template-columns: 1fr; }
-  .v-grid2 { grid-template-columns: 1fr; }
-  .hero-ctas { flex-direction: column; align-items: center; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-ctas a { text-align: center; justify-content: center; }
+  .hero-eyebrow::before,.hero-eyebrow::after { width: 20px; }
+.tools-grid { grid-template-columns: repeat(3,1fr) !important; gap: 8px; }
+  .a-two-col { gap: 28px; }
+  .a-statement { font-size: clamp(20px,6vw,30px); }
+  .a-exp-val { font-size: 30px; }
+  .a-stats { grid-template-columns: 1fr 1fr; }
+  .ct-btns { flex-direction: column; align-items: stretch; }
+  .ct-btns a { text-align: center; justify-content: center; }
+  .h-strip-item { width: 190px; height: 140px; }
+  .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  section { padding: 72px 16px; }
 }
 </style>
 </head>
@@ -786,14 +929,19 @@ footer {
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="#videos">Motion</a></li>
+    <li><a href="#syncwear">SyncWear</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-r">
+    <a href="https://drive.google.com/file/d/1ZVU6OJhkNQC1AcTj-UPwvj8GCrYUjH2Q/view?usp=sharing" target="_blank" class="n-cv">
+      <svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      Open CV
+    </a>
     <a href="https://wa.me/919057586460" target="_blank" class="n-wa">
       <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.285 7.047L.787 23.267 5.19 21.8A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.023 0-3.908-.572-5.508-1.56l-.394-.235-3.797 1.222 1.193-3.683-.258-.405A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-      WhatsApp
+      <span>WhatsApp</span>
     </a>
     <a href="#contact" class="n-cta">Let's Talk →</a>
   </div>
@@ -844,7 +992,7 @@ footer {
       <div class="hero-meta-sep"></div>
       <div class="hero-meta-item">
         <span class="meta-num" id="cnt3">0</span>
-        <span class="meta-label">Happy Clients</span>
+        <span class="meta-label">Clients Served</span>
       </div>
       <div class="hero-meta-sep"></div>
       <div class="hero-meta-item">
@@ -922,6 +1070,18 @@ footer {
         <div class="sk-name">Web Development</div>
         <div class="sk-tools">Full-stack design & dev · Responsive apps · Modern interactions. React · React Native · HTML · JS · SQL</div>
       </div>
+      <div class="sk-card">
+        <div class="sk-num">05</div>
+        <div class="sk-icon">🖥️</div>
+        <div class="sk-name">UI/UX Design</div>
+        <div class="sk-tools">User research · Wireframing · Prototyping · Interaction design · Design systems. Figma · Framer · User testing</div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-num">06</div>
+        <div class="sk-icon">🔍</div>
+        <div class="sk-name">SEO Optimization</div>
+        <div class="sk-tools">On-page SEO · Technical SEO · Core Web Vitals · Schema markup · Content strategy · Search rankings</div>
+      </div>
     </div>
   </div>
 </section>
@@ -938,97 +1098,118 @@ footer {
       </div>
       <p class="s-desc">A curated collection of brand identities, motion pieces, and digital experiences.</p>
     </div>
-    <div class="b-grid">
 
-      <div class="b-item s6" style="height:420px">
-        <img src="https://i.pinimg.com/1200x/60/ce/80/60ce80d4d4119dba61b8d3f5be13cdaf.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Brand Design</span>
-        <div class="b-info"><h4>Brand Identity System</h4><p>Visual storytelling & strategy</p></div>
+    <div class="bento-grid">
+
+      <!-- ROW 1 — Hero image (tall left) + stats card + image -->
+      <div class="bn c5 r7">
+        <img src="https://i.pinimg.com/1200x/60/ce/80/60ce80d4d4119dba61b8d3f5be13cdaf.jpg" alt="Brand Identity">
+        <span class="bn-tag">Brand Design</span>
+        <div class="bn-info"><h4>Brand Identity System</h4><p>Visual storytelling & strategy</p></div>
       </div>
 
-      <div class="b-item s6" style="height:420px">
-        <img src="https://i.pinimg.com/736x/90/80/dd/9080dd74fce44347ebfb292f5aaa6c67.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Art Direction</span>
-        <div class="b-info"><h4>Visual Art Direction</h4><p>Color & composition mastery</p></div>
+      <!-- Stats text card -->
+      <div class="bn c4 r3 is-text">
+        <div>
+          <div class="bn-txt-label">Total Projects</div>
+          <div class="bn-txt-num">20+</div>
+        </div>
+        <div>
+          <div class="bn-txt-title">Multidisciplinary Creative</div>
+          <div class="bn-txt-sub">Design · Motion · Code</div>
+        </div>
       </div>
 
-      <div class="b-item s8" style="height:360px">
-        <img src="https://i.pinimg.com/1200x/fc/51/41/fc5141a240ec711ca69f65a49178d6e8.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Motion</span>
-        <div class="b-info"><h4>Motion Design System</h4><p>Dynamic visual storytelling</p></div>
+      <!-- Small image top right -->
+      <div class="bn c3 r3">
+        <img src="https://i.pinimg.com/736x/5f/84/f4/5f84f4c42f997536ed04a8f585682742.jpg" alt="Poster">
+        <span class="bn-tag">Poster</span>
+        <div class="bn-info"><h4>Poster Design</h4><p>Conceptual prints</p></div>
       </div>
 
-      <div class="b-item s4" style="height:360px">
-        <img src="https://i.pinimg.com/1200x/b8/d8/09/b8d80912065cdd07f6ff7cb0dd26496e.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Editorial</span>
-        <div class="b-info"><h4>Editorial Layout</h4><p>Typography mastery</p></div>
+      <!-- Mid right image -->
+      <div class="bn c7 r4">
+        <img src="https://i.pinimg.com/1200x/a7/1c/e3/a71ce36e3dad4c844a3c55b9bde0ed7b.jpg" alt="Art Direction">
+        <span class="bn-tag">Art Direction</span>
+        <div class="bn-info"><h4>Visual Art Direction</h4><p>Color & composition mastery</p></div>
       </div>
 
-      <div class="b-item s3" style="height:320px">
-        <img src="https://i.pinimg.com/736x/5f/84/f4/5f84f4c42f997536ed04a8f585682742.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Poster</span>
-        <div class="b-info"><h4>Poster Design</h4><p>Conceptual prints</p></div>
+      <!-- ROW 2 — Wide motion image + portrait image -->
+      <div class="bn c8 r5">
+        <img src="https://i.pinimg.com/1200x/fc/51/41/fc5141a240ec711ca69f65a49178d6e8.jpg" alt="Motion Design">
+        <span class="bn-tag">Motion</span>
+        <div class="bn-info"><h4>Motion Design System</h4><p>Dynamic visual storytelling</p></div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/736x/82/49/6e/82496ea1fc5423b494d14023f5ee3403.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Illustration</span>
-        <div class="b-info"><h4>Digital Illustration</h4><p>Mixed media & concept</p></div>
+      <!-- Accent "design is everything" card -->
+      <div class="bn c4 r5 is-accent">
+        <div class="big-char">✦</div>
+        <div class="acc-inner">
+          <div class="acc-title">Design<br>Is<br>Everything.</div>
+          <div class="acc-sub">Crafting bold digital worlds</div>
+        </div>
       </div>
 
-      <div class="b-item s5" style="height:320px">
-        <img src="https://i.pinimg.com/736x/3a/c3/83/3ac3838a6485c44c71373109b0e1052c.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Visual</span>
-        <div class="b-info"><h4>Visual Identity</h4><p>Brand language</p></div>
+      <!-- ROW 3 — 3 equal images -->
+      <div class="bn c4 r4">
+        <img src="https://i.pinimg.com/736x/b8/fe/3d/b8fe3d99156ae26e76fee0d674c30aa6.jpg" alt="Illustration">
+        <span class="bn-tag">Illustration</span>
+        <div class="bn-info"><h4>Digital Illustration</h4><p>Mixed media & concept</p></div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/736x/be/21/85/be2185104579a81f2a04b6dec08266b1.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Social</span>
-        <div class="b-info"><h4>Social Media Design</h4><p>Campaign visuals</p></div>
+      <div class="bn c4 r4">
+        <img src="https://i.pinimg.com/736x/3a/c3/83/3ac3838a6485c44c71373109b0e1052c.jpg" alt="Visual Identity">
+        <span class="bn-tag">Visual</span>
+        <div class="bn-info"><h4>Visual Identity</h4><p>Brand language systems</p></div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/736x/96/d9/03/96d903c1b4215421449488887f7277d6.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Concept</span>
-        <div class="b-info"><h4>Conceptual Work</h4><p>Abstract exploration</p></div>
+      <div class="bn c4 r4">
+        <img src="https://i.pinimg.com/1200x/b8/d8/09/b8d80912065cdd07f6ff7cb0dd26496e.jpg" alt="Editorial">
+        <span class="bn-tag">Editorial</span>
+        <div class="bn-info"><h4>Editorial Layout</h4><p>Typography mastery</p></div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/736x/94/18/14/94181445b416be88e9cb5494c1ab3d2a.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Digital Art</span>
-        <div class="b-info"><h4>Digital Artwork</h4><p>Fine digital creation</p></div>
+      <!-- ROW 4 — wide image + small text card + small image -->
+      <div class="bn c7 r4">
+        <img src="https://i.pinimg.com/736x/be/21/85/be2185104579a81f2a04b6dec08266b1.jpg" alt="Social Media">
+        <span class="bn-tag">Social</span>
+        <div class="bn-info"><h4>Social Media Design</h4><p>Campaign visuals</p></div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/736x/b7/6a/40/b76a4084a91fea85676be2631f709549.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">Typography</span>
-        <div class="b-info"><h4>Display Typography</h4><p>Experimental type</p></div>
+      <div class="bn c5 r4 is-text">
+        <div>
+          <div class="bn-txt-label">Experience</div>
+          <div class="bn-txt-num">3+</div>
+        </div>
+        <div>
+          <div class="bn-txt-title">Years of bold creative work</div>
+          <div class="bn-txt-sub">100+ satisfied clients</div>
+        </div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/736x/01/fa/c6/01fac6aeeddc525a28458648a7c90d67.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">UI/UX</span>
-        <div class="b-info"><h4>UI / UX Design</h4><p>Interface experience</p></div>
+      <!-- ROW 5 — 3 images bottom -->
+      <div class="bn c3 r4">
+        <img src="https://i.pinimg.com/1200x/01/cd/9d/01cd9d557aac9842ab5addc1aa084f8b.jpg" alt="Concept">
+        <span class="bn-tag">Concept</span>
+        <div class="bn-info"><h4>Conceptual Work</h4><p>Abstract exploration</p></div>
       </div>
 
-      <div class="b-item s4" style="height:320px">
-        <img src="https://i.pinimg.com/1200x/ba/b9/d5/bab9d521a32d5e513100b17ce3fde7ef.jpg" alt="">
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
-        <span class="b-tag">UI/UX</span>
-        <div class="b-info"><h4>UI / UX Design</h4><p>Interface experience</p></div>
+      <div class="bn c5 r4">
+        <img src="https://i.pinimg.com/1200x/3d/cd/51/3dcd51524faa6d54c88bf6db6301d318.jpg" alt="Digital Art">
+        <span class="bn-tag">Digital Art</span>
+        <div class="bn-info"><h4>Digital Artwork</h4><p>Fine digital creation</p></div>
+      </div>
+
+      <div class="bn c4 r4">
+        <img src="https://i.pinimg.com/1200x/f3/66/5b/f3665be479633d1219f61d3b7dce9a74.jpg" alt="Typography">
+        <span class="bn-tag">Typography</span>
+        <div class="bn-info"><h4>Display Typography</h4><p>Experimental type design</p></div>
+      </div>
+
+      <div class="bn c4 r4">
+        <img src="https://i.pinimg.com/1200x/05/10/bb/0510bb0b57e1d86f7e600a01ea355aec.jpg" alt="UI/UX">
+        <span class="bn-tag">UI/UX</span>
+        <div class="bn-info"><h4>UI / UX Design</h4><p>Interface & experience</p></div>
       </div>
 
     </div>
@@ -1082,20 +1263,16 @@ footer {
     <div class="v-grid3" style="margin-bottom:12px">
       <div class="v-card land">
         <iframe src="https://drive.google.com/file/d/1dHdFZ0SsZGHjYrCF7HZClQ21tQAYH-ca/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>
-        <div class="v-shield" onclick=""></div>
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
         <span class="v-tag">Edit 01</span>
         <div class="v-info"><h4>Motion Reel</h4><p>Full production edit</p></div>
       </div>
       <div class="v-card land">
         <iframe src="https://drive.google.com/file/d/1BsfcVn5UagAZH9u3SLheqakMcqNfK1hl/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
         <span class="v-tag">Edit 02</span>
         <div class="v-info"><h4>Brand Film</h4><p>Cinematic storytelling</p></div>
       </div>
       <div class="v-card land">
         <iframe src="https://drive.google.com/file/d/1RbADsHAGhM0Uu9YsCI00TAXkGvlIhqRK/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
         <span class="v-tag">Edit 03</span>
         <div class="v-info"><h4>Corporate Reel</h4><p>Brand storytelling</p></div>
       </div>
@@ -1103,13 +1280,11 @@ footer {
     <div class="v-grid2">
       <div class="v-card land">
         <iframe src="https://drive.google.com/file/d/1elmjt5nmBsltMPFuJENR82gZWFukAuy0/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
         <span class="v-tag">Edit 04</span>
         <div class="v-info"><h4>Product Showcase</h4><p>Commercial production</p></div>
       </div>
       <div class="v-card land">
         <iframe src="https://drive.google.com/file/d/1y_ySMjeCc8pLf-upSgqFk9G9U2FORvPa/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>
-        <div class="b-boxes"><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div><div class="b-box"></div></div>
         <span class="v-tag">Edit 05</span>
         <div class="v-info"><h4>Social Reel</h4><p>Short-form content</p></div>
       </div>
@@ -1170,31 +1345,93 @@ footer {
 <!-- ══════════ ABOUT ══════════ -->
 <section id="about">
   <div class="inner">
-    <div class="a-grid">
-      <div>
-        <div class="s-eye">About Me</div>
-        <div class="a-big">Crafting <em>Bold</em><br>Digital<br>Worlds.</div>
-        <p class="a-p">I'm Yashendra — a multidisciplinary creative from India. I blend sharp design thinking with technical execution to deliver experiences that are both beautiful and high-performing.</p>
-        <p class="a-p">Whether it's a brand identity, a cinematic video edit, or a full-stack web build — I bring the same obsessive attention to detail to every pixel, every frame, every line of code.</p>
-        <div class="a-stats">
-          <div class="a-stat"><div class="a-stat-n">50+</div><div class="a-stat-l">Projects delivered</div></div>
-          <div class="a-stat"><div class="a-stat-n">5+</div><div class="a-stat-l">Years experience</div></div>
-          <div class="a-stat"><div class="a-stat-n">5</div><div class="a-stat-l">Live websites</div></div>
-          <div class="a-stat"><div class="a-stat-n">∞</div><div class="a-stat-l">Creative ideas</div></div>
+    <!-- Big statement row like the reference -->
+    <div class="s-eye">About Me</div>
+    <div class="a-statement">
+      I create <em>digital experiences</em> that blend<br>
+      <span class="a-muted">aesthetics</span> with <span class="a-muted2">functionality.</span>
+    </div>
+    <div class="a-two-col">
+      <div class="a-left-col">
+        <div class="a-exp-row">
+          <div class="a-exp-item">
+            <div class="a-exp-label">Experience</div>
+            <div class="a-exp-val">3+ Years</div>
+          </div>
+          <div class="a-exp-item">
+            <div class="a-exp-label">Projects</div>
+            <div class="a-exp-val">20+</div>
+          </div>
+          <div class="a-exp-item">
+            <div class="a-exp-label">Clients</div>
+            <div class="a-exp-val">100+</div>
+          </div>
+        </div>
+        <div class="a-stats" style="margin-top:28px">
+          <div class="a-stat"><div class="a-stat-n">20+</div><div class="a-stat-l">Projects delivered</div></div>
+          <div class="a-stat"><div class="a-stat-n">3+</div><div class="a-stat-l">Years experience</div></div>
+          <div class="a-stat"><div class="a-stat-n">100+</div><div class="a-stat-l">Clients served</div></div>
+          <div class="a-stat"><div class="a-stat-n">∞</div><div class="a-stat-l">Endless experience</div></div>
         </div>
       </div>
+      <div class="a-right-col">
+        <p class="a-p">My journey began with a curiosity for how things look and feel on screen. Over the years, that curiosity evolved into a passion for building beautiful, bold, and high-performing digital products.</p>
+        <p class="a-p">I specialise in graphic design, motion graphics, video editing, UI/UX design, and full-stack web development — bringing the same obsessive attention to detail whether I'm crafting a brand identity, editing a cinematic reel, or shipping a web app.</p>
+        <p class="a-p">When I'm not designing, you'll find me exploring new design trends, experimenting with motion, or working on the next big idea.</p>
+        <a href="https://drive.google.com/file/d/1ZVU6OJhkNQC1AcTj-UPwvj8GCrYUjH2Q/view?usp=sharing" target="_blank" class="btn-main" style="margin-top:28px;display:inline-flex">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+          Open CV ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Tool Belt -->
+    <div style="margin-top:80px">
+      <div class="s-eye" style="margin-bottom:28px">Tool Belt</div>
+      <div class="tools-grid">
+        <div class="tool"><div class="tool-i">🎞️</div><div class="tool-n">Premiere Pro</div></div>
+        <div class="tool"><div class="tool-i">✨</div><div class="tool-n">After Effects</div></div>
+        <div class="tool"><div class="tool-i">🖊️</div><div class="tool-n">Illustrator</div></div>
+        <div class="tool"><div class="tool-i">🖥️</div><div class="tool-n">Figma</div></div>
+        <div class="tool"><div class="tool-i">⚛️</div><div class="tool-n">React</div></div>
+        <div class="tool"><div class="tool-i">📱</div><div class="tool-n">React Native</div></div>
+        <div class="tool"><div class="tool-i">🗄️</div><div class="tool-n">SQL</div></div>
+        <div class="tool"><div class="tool-i">🌐</div><div class="tool-n">HTML / CSS</div></div>
+        <div class="tool"><div class="tool-i">⚡</div><div class="tool-n">JavaScript</div></div>
+        <div class="tool"><div class="tool-i">🎨</div><div class="tool-n">Photoshop</div></div>
+        <div class="tool"><div class="tool-i">🔍</div><div class="tool-n">SEO</div></div>
+        <div class="tool"><div class="tool-i">📐</div><div class="tool-n">UI/UX Design</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SYNCWEAR FEATURED PROJECT ══════════ -->
+<section id="syncwear" style="background:var(--bg2)">
+  <div class="inner">
+    <div class="s-eye">Featured Case Study</div>
+    <h2 class="s-title">Sync<em>Wear</em></h2>
+    <div class="sw-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+      <div class="sw-img" style="height:420px;border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);position:relative">
+        <img src="https://www.neeldedkawala.com/assets/Syncwear_Mockup.webp" alt="SyncWear Project" style="width:100%;height:100%;object-fit:cover;transition:transform .8s ease">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,255,0,.08),rgba(124,58,237,.12));pointer-events:none"></div>
+        <div style="position:absolute;top:16px;left:16px;background:var(--acc);color:#000;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:100px">UI/UX · Project Management</div>
+      </div>
       <div>
-        <div class="s-eye">Tool Belt</div><br><br>
-        <div class="tools-grid">
-          <div class="tool"><div class="tool-i">🎞️</div><div class="tool-n">Premiere Pro</div></div>
-          <div class="tool"><div class="tool-i">✨</div><div class="tool-n">After Effects</div></div>
-          <div class="tool"><div class="tool-i">🖊️</div><div class="tool-n">Illustrator</div></div>
-          <div class="tool"><div class="tool-i">⚛️</div><div class="tool-n">React</div></div>
-          <div class="tool"><div class="tool-i">📱</div><div class="tool-n">React Native</div></div>
-          <div class="tool"><div class="tool-i">🗄️</div><div class="tool-n">SQL</div></div>
-          <div class="tool"><div class="tool-i">🌐</div><div class="tool-n">HTML / CSS</div></div>
-          <div class="tool"><div class="tool-i">⚡</div><div class="tool-n">JavaScript</div></div>
-          <div class="tool"><div class="tool-i">🎨</div><div class="tool-n">Photoshop</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+          <span style="background:var(--glass);border:1px solid var(--border);padding:5px 14px;border-radius:100px;font-size:11px;color:var(--muted)">UI/UX Design</span>
+          <span style="background:var(--glass);border:1px solid var(--border);padding:5px 14px;border-radius:100px;font-size:11px;color:var(--muted)">Functional Design</span>
+          <span style="background:var(--glass);border:1px solid var(--border);padding:5px 14px;border-radius:100px;font-size:11px;color:var(--muted)">Project Manager</span>
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(28px,4vw,44px);margin-bottom:20px;line-height:1.1">A Smart Wearable<br><em style="color:var(--acc);font-style:normal">Experience Platform</em></h3>
+        <p style="font-size:15px;line-height:1.82;color:var(--muted);margin-bottom:18px">SyncWear is a smart wearable tech project where I served as UI/UX Designer, Functional Design Lead, and Project Manager. I was responsible for the complete user experience architecture — from wireframes to high-fidelity prototypes.</p>
+        <p style="font-size:15px;line-height:1.82;color:var(--muted);margin-bottom:32px">Designed intuitive interfaces that bridge the gap between hardware and software, ensuring seamless interaction for end users across all touchpoints.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="https://syncwear.vercel.app/" target="_blank" class="btn-main">View Live Project ↗</a>
+          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
+            <span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Role</span>
+            <span style="font-size:13px;color:var(--white);font-family:'Syne',sans-serif;font-weight:600">UI/UX · Functional Design · PM</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1220,7 +1457,7 @@ footer {
         +91 9057586460
       </a>
       <a href="mailto:yashendrajainoffical@gmail.com" class="btn-main">Send Email →</a>
-      <a href="https://aaravedits.vercel.app/" target="_blank" class="btn-ghost">View Edits ↗</a>
+      <a href="https://drive.google.com/file/d/1ZVU6OJhkNQC1AcTj-UPwvj8GCrYUjH2Q/view?usp=sharing" target="_blank" class="btn-ghost">Open CV ↗</a>
     </div>
   </div>
 </section>
@@ -1232,6 +1469,7 @@ footer {
   <div class="f-links">
     <a href="#work">Work</a>
     <a href="#videos">Motion</a>
+    <a href="#syncwear">SyncWear</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </div>
@@ -1299,9 +1537,9 @@ function startHeroAnim() {
 
   // Animate counters
   gsap.timeline({ delay: 1.5 })
-    .to({ n: 0 }, { n: 50, duration: 1.4, ease: 'power2.out', onUpdate: function(){ document.getElementById('cnt1').textContent = Math.round(this.targets()[0].n) + '+'; }})
-    .to({ n: 0 }, { n: 5, duration: 1, ease: 'power2.out', onUpdate: function(){ document.getElementById('cnt2').textContent = Math.round(this.targets()[0].n) + '+'; }}, 0)
-    .to({ n: 0 }, { n: 20, duration: 1.2, ease: 'power2.out', onUpdate: function(){ document.getElementById('cnt3').textContent = Math.round(this.targets()[0].n) + '+'; }}, 0);
+    .to({ n: 0 }, { n: 20, duration: 1.4, ease: 'power2.out', onUpdate: function(){ document.getElementById('cnt1').textContent = Math.round(this.targets()[0].n) + '+'; }})
+    .to({ n: 0 }, { n: 3, duration: 1, ease: 'power2.out', onUpdate: function(){ document.getElementById('cnt2').textContent = Math.round(this.targets()[0].n) + '+'; }}, 0)
+    .to({ n: 0 }, { n: 100, duration: 1.4, ease: 'power2.out', onUpdate: function(){ document.getElementById('cnt3').textContent = Math.round(this.targets()[0].n) + '+'; }}, 0);
 
   // ORB parallax on mouse
   document.addEventListener('mousemove', e => {
@@ -1426,26 +1664,7 @@ if (pb) {
   });
 }
 
-/* ─── BENTO HOVER BOXES GSAP ─── */
-document.querySelectorAll('.b-item, .v-card').forEach(item => {
-  const boxes = item.querySelectorAll('.b-box');
-  item.addEventListener('mouseenter', () => {
-    boxes.forEach((b, i) => {
-      gsap.killTweensOf(b);
-      gsap.to(b, { opacity: 1, duration: 0.2, delay: i * 0.04 });
-      gsap.to(b, {
-        x: (Math.random()-.5)*16, y: (Math.random()-.5)*16,
-        duration: 2 + Math.random(), repeat: -1, yoyo: true, ease: 'sine.inOut'
-      });
-    });
-  });
-  item.addEventListener('mouseleave', () => {
-    boxes.forEach(b => {
-      gsap.killTweensOf(b);
-      gsap.to(b, { opacity: 0, x: 0, y: 0, duration: 0.25 });
-    });
-  });
-});
+/* hover boxes removed */
 
 /* ─── NAV ACTIVE ─── */
 const secs = document.querySelectorAll('section[id]');
